@@ -37,6 +37,7 @@ Salva a ocorrência se encontrar
 Esse método é mais confiável que APIs públicas, que podem mudar ou sair do ar.
 
 ## 📁 Estrutura do Projeto
+```
 diario-monitor/
 ├── src/
 │   ├── monitor.py      ← script principal (busca + salva + notifica)
@@ -49,6 +50,7 @@ diario-monitor/
 ├── agendar_windows.xml ← agendamento automático (Task Scheduler)
 ├── requirements.txt
 └── README.md
+```
 ## 🚀 Instalação (Windows)
 1. Pré-requisitos
 Python 3.10+ instalado
