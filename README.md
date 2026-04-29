@@ -5,6 +5,15 @@ publicações no Diário Oficial da União (DOU) e Diário Oficial
 do Distrito Federal (DODF), com busca por nome, leitura de PDF,
 armazenamento em banco SQLite e notificação via WhatsApp.
 
+## 🧠 Como funciona
+
+- 🔎 Scraping do DOU via HTML
+- 📄 Leitura de PDFs do DODF com PyPDF2
+- 💾 Armazenamento em SQLite
+- 🔁 Deduplicação de registros
+- 📲 Envio de alertas via API (CallMeBot)
+- ⏰ Suporte a agendamento automático (Windows Task Scheduler)
+
 ## 🧾 Como funciona a leitura dos diários
 # 📘 DOU (Diário Oficial da União)
 
