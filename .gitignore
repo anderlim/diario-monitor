@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Banco
+data/*.db
+
+# Logs
+logs/*.log
+
+# Config sensível
+config.json
+
+# Ambiente virtual
+venv/
+.env

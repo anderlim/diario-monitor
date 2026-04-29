@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+  Agendamento automático para o Windows Task Scheduler.
+
+  COMO IMPORTAR:
+  1. Edite a tag <Command> com o caminho correto do python.exe
+  2. Edite a tag <WorkingDirectory> com o caminho da pasta do projeto
+  3. Abra "Agendador de Tarefas" no Windows (taskschd.msc)
+  4. Clique em "Importar Tarefa…" e selecione este arquivo
+  OU via terminal (Prompt de Comando como Administrador):
+      schtasks /Create /XML "agendar_windows.xml" /TN "MonitorDiarioOficial"
+-->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Monitor automático de Diários Oficiais (DOU + DODF)</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <!-- Executa todos os dias úteis às 09:00 -->
+    <CalendarTrigger>
+      <StartBoundary>2024-01-01T09:00:00</StartBoundary>
+      <Enabled>true</Enabled>
+      <ScheduleByWeek>
+        <WeeksInterval>1</WeeksInterval>
+        <DaysOfWeek>
+          <Monday />
+          <Tuesday />
+          <Wednesday />
+          <Thursday />
+          <Friday />
+        </DaysOfWeek>
+      </ScheduleByWeek>
+    </CalendarTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <!-- EDITE: caminho completo do python.exe -->
+      <Command>C:\Users\SEU_USUARIO\AppData\Local\Programs\Python\Python312\python.exe</Command>
+      <!-- EDITE: caminho completo da pasta do projeto -->
+      <Arguments>src\monitor.py</Arguments>
+      <WorkingDirectory>C:\Users\SEU_USUARIO\diario-monitor</WorkingDirectory>
+    </Exec>
+  </Actions>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+</Task>
